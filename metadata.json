@@ -1,0 +1,8 @@
+{
+  "name": " Ai VISUAL LEARN",
+  "description": "Personalized visual learning platform with interactive flashcards, detailed study notes, interactive diagrams, verified external resources, quizzes, and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

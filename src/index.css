@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F6F0;
+  --color-navy: #182D3B;
+  --color-navy-light: #244052;
+  --color-sage: #73968A;
+  --color-sage-dark: #5A7B70;
+  --color-gold: #D8A66A;
+  --color-gold-dark: #B88649;
+  --color-mist: #DCE8E4;
+  --color-mist-light: #EBF2EF;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F7F6F0;
+    color: #182D3B;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Flashcard Flip Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-transform {
+    transition-duration: 0.01ms !important;
+  }
+  .animate-pulse,
+  .animate-flow {
+    animation: none !important;
+  }
+}
+
+@keyframes flowPulse {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-flow {
+  stroke-dasharray: 6 6;
+  animation: flowPulse 1.4s linear infinite;
+}
+
+/* Clean Print / Download Notes as PDF styling */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #182D3B !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+
+  .print-expand-all {
+    display: block !important;
+    max-height: none !important;
+    opacity: 1 !important;
+  }
+}
